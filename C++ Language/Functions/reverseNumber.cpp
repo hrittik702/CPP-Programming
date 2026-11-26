@@ -1,0 +1,27 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+bool isPalindrome(int x) {
+  if (x < 0)
+    return false;
+  vector<int> arr;
+  while (x > 0) {
+    int digit = x % 10;
+    x /= 10;
+    arr.push_back(digit);
+  }
+  int i = 0, j = arr.size() - 1;
+  while (i < j) {
+    if (arr[i] != arr[j])
+      return false;
+    i++;
+    j--;
+  }
+  return true;
+}
+
+int main() {
+  int n = 121;
+  cout << isPalindrome(n);
+}
